@@ -1,0 +1,10 @@
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: classe_0
+  1: classe_1
+  2: classe_2
+  3: classe_3
+  4: classe_4
+  5: classe_5

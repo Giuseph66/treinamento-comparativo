@@ -1,0 +1,14 @@
+/.venv/
+/.cache/
+__pycache__/
+*.pyc
+*.pt
+*.pth
+/dataset/train/
+/dataset/valid/
+/dataset/preparado/images/
+/dataset/preparado/labels/
+/dataset/preparado/amostra_anotacoes.jpg
+/dataset/preparado/**/*.cache
+/*/resultados/treino-*/
+/*/resultados/.execucao.lock
