@@ -20,6 +20,8 @@ def run(model):
     parser.add_argument("--tamanho", type=int, default=512)
     parser.add_argument("--semente", type=int, default=42)
     parser.add_argument("--threads", type=int, default=4)
+    if model == "YOLOv8":
+        parser.add_argument("--retomar", type=Path, help="Checkpoint last.pt do treino interrompido")
     args = parser.parse_args()
     if min(args.epocas, args.paciencia, args.lote, args.threads) < 1:
         parser.error("Épocas, paciência, lote e threads precisam ser positivos.")
@@ -47,7 +49,8 @@ def run(model):
 
     data = ROOT / "dataset" / "preparado" / "data.yaml"
     splits, classes = load_config(data)
-    config = {**vars(args), "dataset_sha256": dataset_id(data), "device": "cpu"}
+    config = {key: value for key, value in vars(args).items() if key != "retomar"}
+    config.update(dataset_sha256=dataset_id(data), device="cpu")
     results = ROOT / model / "resultados"
     results.mkdir(exist_ok=True)
     final_report = results / "metricas.json"
@@ -70,10 +73,19 @@ def run(model):
         torch.manual_seed(args.semente)
         torch.set_num_threads(args.threads)
         torch.use_deterministic_algorithms(True)
-        attempt = Path(tempfile.mkdtemp(prefix="treino-", dir=results))
+        if model == "YOLOv8" and args.retomar:
+            checkpoint = args.retomar.resolve(strict=True)
+            if checkpoint.name != "last.pt" or checkpoint.parent.name != "weights":
+                parser.error("--retomar precisa apontar para weights/last.pt.")
+            attempt = checkpoint.parent.parent.parent
+            if attempt.parent != results.resolve():
+                parser.error("O checkpoint precisa pertencer à pasta de resultados do YOLOv8.")
+        else:
+            checkpoint = None
+            attempt = Path(tempfile.mkdtemp(prefix="treino-", dir=results))
         validation_set = make_loader(splits["val"], args)
         if model == "YOLOv8":
-            predict, checkpoint, history, seconds = train_yolo(data, attempt, cache, args)
+            predict, checkpoint, history, seconds = train_yolo(data, attempt, cache, args, checkpoint)
         else:
             train_set = make_loader(splits["train"], args, shuffle=True)
             predict, checkpoint, history, seconds = train_faster(

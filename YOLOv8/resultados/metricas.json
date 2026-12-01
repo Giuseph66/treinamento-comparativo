@@ -1,0 +1,35 @@
+{
+  "modelo": "YOLOv8",
+  "detector": "YOLOv8n",
+  "configuracao": {
+    "epocas": 40,
+    "paciencia": 12,
+    "lote": 2,
+    "tamanho": 512,
+    "semente": 42,
+    "threads": 4,
+    "dataset_sha256": "934dc64926709ef175ff51fe830e37632f45298fafb1ee0052c5ad267428268b",
+    "device": "cpu"
+  },
+  "epocas": 27,
+  "tempo_treino_segundos": 17427.744,
+  "checkpoint": "treino-biynel2d/ultralytics/weights/best.pt",
+  "validacao": {
+    "images": 254,
+    "objects": 255,
+    "iou": 0.5204279117724475,
+    "mAP50": 0.7584436347538973,
+    "mAP50_95": 0.5192453704739455,
+    "accuracy": 0.5669291338582677,
+    "correct_images": 144
+  },
+  "teste": {
+    "images": 259,
+    "objects": 259,
+    "iou": 0.5179013476983921,
+    "mAP50": 0.7664759758689473,
+    "mAP50_95": 0.5525335469182964,
+    "accuracy": 0.5714285714285714,
+    "correct_images": 148
+  }
+}

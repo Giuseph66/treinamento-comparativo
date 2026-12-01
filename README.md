@@ -7,13 +7,13 @@ Comparação de seis modelos para localizar e classificar abelhas em imagens com
 ## Comparação dos modelos
 
 <!-- comparacao:inicio -->
-**0 de 6 treinos concluídos**
+**1 de 6 treinos concluídos**
 
 ### Resultados no teste
 
 | Status | Modelo | Detector | Épocas | Tempo (hh:mm:ss) | IoU média | mAP@50 | mAP@50–95 | Acurácia |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Pendente | [YOLOv8](YOLOv8/) | YOLOv8n | — | — | — | — | — | — |
+| [Concluído](YOLOv8/resultados/metricas.json) | [YOLOv8](YOLOv8/) | YOLOv8n | 27 | 04:50:28 | 51,79% | 76,65% | 55,25% | 57,14% |
 | Pendente | [ResNet](ResNet/) | Faster R-CNN + ResNet-50 | — | — | — | — | — | — |
 | Pendente | [Wide ResNet](WideResNet/) | Faster R-CNN + Wide ResNet-50-2 | — | — | — | — | — | — |
 | Pendente | [InceptionV3](InceptionV3/) | Faster R-CNN + Inception V3 | — | — | — | — | — | — |
@@ -24,7 +24,7 @@ Comparação de seis modelos para localizar e classificar abelhas em imagens com
 
 | Modelo | IoU média | mAP@50 | mAP@50–95 | Acurácia |
 | --- | ---: | ---: | ---: | ---: |
-| [YOLOv8](YOLOv8/) | — | — | — | — |
+| [YOLOv8](YOLOv8/) | 52,04% | 75,84% | 51,92% | 56,69% |
 | [ResNet](ResNet/) | — | — | — | — |
 | [Wide ResNet](WideResNet/) | — | — | — | — |
 | [InceptionV3](InceptionV3/) | — | — | — | — |
